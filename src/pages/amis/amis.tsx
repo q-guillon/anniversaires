@@ -3,7 +3,7 @@ import { AMIS } from 'src/text/text'
 import { Avatar } from 'src/components/avatar/avatar'
 import { dateLabel, getNextBirthday } from 'src/dates'
 import { NavBar } from 'src/components/nav/NavBar'
-import { AppContext, Page } from 'src/context/vueContext'
+import { AppContext, Page } from 'src/context/appContext'
 import { Ami } from 'src/pages/models/ami'
 
 export const Amis = () => {

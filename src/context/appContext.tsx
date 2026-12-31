@@ -1,4 +1,4 @@
-import React, { createContext, useState } from 'react'
+import React, { createContext, useMemo, useState } from 'react'
 import { Ami } from 'src/pages/models/ami'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { database } from 'src/database'
@@ -25,15 +25,22 @@ export const AppContext = createContext<AppContextType>({
 	page: Page.Accueil,
 	setPage: (_page: Page) => null
 })
-AppContext.displayName = 'Steps context'
+AppContext.displayName = 'App context'
+
+const AUCUN_AMI: Ami[] = []
 
 export const AppContextProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 	const [amiToUpdate, setAmiToUpdate] = useState<Ami | null>(null)
 	const [page, setPage] = useState<Page>(Page.Accueil)
-	const amis = useLiveQuery(() => database.amis.toArray(), []) ?? []
+	const amis = useLiveQuery(() => database.amis.toArray(), []) ?? AUCUN_AMI
+
+	const value = useMemo(
+		() => ({ amis, amiToUpdate, setAmiToUpdate, page, setPage }),
+		[amis, amiToUpdate, page],
+	)
 
 	return (
-		<AppContext.Provider value={{ amis, amiToUpdate, setAmiToUpdate, page, setPage }}>
+		<AppContext.Provider value={value}>
 			{children}
 		</AppContext.Provider>
 	)

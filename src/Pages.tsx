@@ -2,7 +2,7 @@ import { Accueil } from 'src/pages/accueil/accueil'
 import { UpdateAmi } from 'src/pages/forms/updateAmi'
 import { Amis } from 'src/pages/amis/amis'
 import { useContext } from 'react'
-import { AppContext, Page } from 'src/context/vueContext'
+import { AppContext, Page } from 'src/context/appContext'
 import { AddAmi } from 'src/pages/forms/addAmi'
 
 export const Pages = () => {

@@ -1,4 +1,4 @@
-import { AppContextProvider } from 'src/context/vueContext'
+import { AppContextProvider } from 'src/context/appContext'
 import { Pages } from 'src/Pages'
 
 export default function App() {

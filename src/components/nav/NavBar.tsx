@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { AppContext, Page } from 'src/context/vueContext'
+import { AppContext, Page } from 'src/context/appContext'
 
 export const NavBar = () => {
 	const { setPage, page } = useContext(AppContext)

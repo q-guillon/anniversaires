@@ -1,7 +1,7 @@
 import { useContext } from 'react'
 import { Ami } from 'src/pages/models/ami'
 import { BUTTON, UPDATE_AMI } from 'src/text/text'
-import { AppContext, Page } from 'src/context/vueContext'
+import { AppContext, Page } from 'src/context/appContext'
 import { database } from 'src/database'
 import { AmiForm } from 'src/pages/forms/amiForm'
 

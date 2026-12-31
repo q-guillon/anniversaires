@@ -3,7 +3,7 @@ import { Avatar } from 'src/components/avatar/avatar'
 import { dateLabel, getNextBirthday } from 'src/dates'
 import { NavBar } from 'src/components/nav/NavBar'
 import { useContext } from 'react'
-import { AppContext } from 'src/context/vueContext'
+import { AppContext } from 'src/context/appContext'
 import { NextBirthday } from 'src/pages/accueil/components/nextBirthday'
 import { Birthday } from 'src/pages/models/birthday'
 
