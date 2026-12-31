@@ -4,17 +4,13 @@ import { dateLabel, getNextBirthday } from 'src/dates'
 import { NavBar } from 'src/components/nav/NavBar'
 import { useContext } from 'react'
 import { AppContext } from 'src/context/vueContext'
-import { NextBirthday } from 'src/pages/accueil/nextBirthday'
+import { NextBirthday } from 'src/pages/accueil/components/nextBirthday'
 import { Birthday } from 'src/pages/models/birthday'
 
 const MAX_BIRTHDAYS_DISPLAYED = 6
 
 export const Accueil = () => {
 	const { amis } = useContext(AppContext)
-
-	if (amis.length === 0) {
-		return <p className="vide">{ACCUEIL.EMPTY}</p>
-	}
 
 	const birthdays = amis.map(ami => getNextBirthday(ami))
 	const sortedBirthdays = birthdays.sort((a, b) => a.date.getTime() - b.date.getTime())
@@ -24,6 +20,18 @@ export const Accueil = () => {
 		const date = dateLabel(birthday.date)
 		const age = birthday.age ? ` · ${birthday.age} ans` : ''
 		return `${date}${age}`
+	}
+
+	if (amis.length === 0) {
+		return (
+			<>
+				<p className="vide">
+					{ACCUEIL.EMPTY}
+				</p>
+
+				<NavBar />
+			</>
+		)
 	}
 
 	return (
