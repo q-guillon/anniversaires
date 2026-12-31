@@ -21,15 +21,11 @@ export const AMI_FIELDS = {
 	MOIS: 'Mois',
 	ANNEE: 'Année (facultatif)'
 }
-
-export const UPDATE_AMI = {
-	TITRE: (nom: string) => 'Modifier ' + (nom)
-}
-
 export const BUTTON = {
 	CANCEL: 'Annuler',
 	SAVE: 'Enregistrer',
-	ADD: 'Ajouter'
+	ADD: 'Ajouter',
+	DELETE_FRIEND: 'Supprimer cet ami'
 }
 
 export const COUNTDOWN = {
